@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Smart Campus Room Availability Checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Room Availability Checker</h1>
+    <p class="muted" id="room-name"></p>
+
+    <form id="form" novalidate>
+      <label for="start">Start time</label>
+      <input id="start" type="datetime-local" required>
+
+      <label for="duration">Duration (minutes, 1–120)</label>
+      <input id="duration" type="number" inputmode="numeric" min="1" max="120" step="1" value="60" required>
+
+      <label class="check"><input id="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+
+      <button type="submit">Check availability</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite">
+      <h2 id="decision">—</h2>
+      <p id="message">Pick a time and press "Check availability".</p>
+      <p id="reason" class="muted"></p>
+    </section>
+
+    <section>
+      <h2>Existing bookings (read-only, fictional)</h2>
+      <ul id="bookings"></ul>
+    </section>
+  </main>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
