@@ -1,1 +1,19 @@
+# Dependencies / generated
 node_modules/
+coverage/
+dist/
+*.log
+
+# Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor / OS / tools
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
