@@ -13,7 +13,11 @@ export function validateInput({ start, durationMin }, now = new Date()) {
 
   const raw = String(durationMin ?? '').trim();
   const duration = Number(raw);
-  if (raw === '' || !Number.isInteger(duration) || duration <= 0 || duration > MAX_DURATION_MIN) {
+  if (Number.isInteger(duration) && duration > MAX_DURATION_MIN) {
+    // Same reason code as before; `detail` only lets the UI explain the limit (Issue #1).
+    return { ok: false, reason: 'INVALID_DURATION', detail: 'TOO_LONG', requestedMin: duration }; // AC2, AC6
+  }
+  if (raw === '' || !Number.isInteger(duration) || duration <= 0) {
     return { ok: false, reason: 'INVALID_DURATION' }; // AC2
   }
 

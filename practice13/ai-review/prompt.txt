@@ -1,0 +1,22 @@
+Prompt given to the AI assistant (Claude Code, model Claude Opus 5.5) for the read-only review of PR #3
+==========================================================================================================
+
+You are reviewing a pull request in READ-ONLY mode. Do not edit, create or delete files. Do not commit,
+push, merge or deploy. You may read files and run local read-only commands (tests, small node probes).
+
+Project: Smart Campus Room Availability Checker (fictional data, no backend).
+PR: fix/duration-feedback -> main, closes Issue #1 (better message for duration > 120) and Issue #2
+(regression test for 121 minutes). Acceptance criteria AC1-AC6 are in README / practice13/issues.md.
+Diff: practice13/evidence/pr-diff.txt (src/validation.js, src/availability.js) and
+tests/duration-feedback.test.mjs.
+
+Review the diff as three separate reviewers:
+ 1. Security reviewer: permissions, secrets, unsafe input handling, output encoding (XSS).
+ 2. Performance reviewer: unnecessary work, regressions in hot paths.
+ 3. Test reviewer: missing cases, weak assertions, boundary values (0, 120, 121).
+
+For every finding give: ID, reviewer role, file:line, short claim, severity (High/Medium/Low/Info),
+and the evidence you used. Say "no findings" for a role if there are none. Do not invent line numbers:
+if unsure, say so.
+
+Afterwards each finding is verified by hand and marked confirmed / unverified / unsupported.

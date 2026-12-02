@@ -1,0 +1,20 @@
+$ npm test   (branch fix/duration-feedback)
+✔ T1 valid free interval -> Available (2.6819ms)
+✔ T2 overlap with existing booking -> Unavailable (0.2485ms)
+✔ T3 blocked room -> Unavailable (0.1618ms)
+✔ T4 duration = 0 -> validation error (0.1571ms)
+✔ T5 duration = 121 -> validation error (0.1613ms)
+✔ T6 past start time -> validation error (0.1173ms)
+✔ T7 adjacent non-overlapping interval -> Available (0.1658ms)
+✔ T8 booking data unchanged after checks (0.2949ms)
+✔ extra: XSS-like input is rejected as invalid, not executed (0.1831ms)
+✔ R1 121 minutes -> INVALID_DURATION with a message that names the limit (1.409ms)
+✔ R2 120 minutes (upper boundary) is still accepted (1.7052ms)
+✔ R3 0 minutes keeps the general duration message (0.1799ms)
+✔ R4 non-integer and empty durations keep the general message (0.2071ms)
+✔ R5 validation runs before blocked/overlap checks (decision order unchanged) (0.1921ms)
+✔ R6 bookings are unchanged after invalid-duration checks (0.167ms)
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+exit code: 0

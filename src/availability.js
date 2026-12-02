@@ -1,4 +1,5 @@
 import { validateInput } from './validation.js';
+import { MAX_DURATION_MIN } from './data.js';
 
 const MINUTE = 60 * 1000;
 
@@ -12,7 +13,11 @@ export function overlaps(aStart, aEnd, bStart, bEnd) {
 // Returns { available: boolean, reason: string, conflict?: booking }.
 export function checkAvailability(input, bookings, now = new Date()) {
   const v = validateInput(input, now);
-  if (!v.ok) return { available: false, reason: v.reason };
+  if (!v.ok) {
+    const result = { available: false, reason: v.reason };
+    if (v.detail) Object.assign(result, { detail: v.detail, requestedMin: v.requestedMin });
+    return result;
+  }
 
   if (input.blocked === true) {
     return { available: false, reason: 'ROOM_BLOCKED' }; // AC4
@@ -41,6 +46,11 @@ export const MESSAGES = Object.freeze({
 });
 
 export function messageFor(result) {
+  if (result.reason === 'INVALID_DURATION' && result.detail === 'TOO_LONG') {
+    return `Duration is too long: you asked for ${result.requestedMin} minutes, ` +
+      `but a booking can be at most ${MAX_DURATION_MIN} minutes (2 hours). ` +
+      `Choose ${MAX_DURATION_MIN} minutes or less.`;
+  }
   let msg = MESSAGES[result.reason] ?? 'Unknown result.';
   if (result.reason === 'OVERLAP' && result.conflict) {
     const s = result.conflict.start.slice(11);

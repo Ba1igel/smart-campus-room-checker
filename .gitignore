@@ -17,3 +17,6 @@ dist/
 .claude/
 .DS_Store
 Thumbs.db
+
+# Generated report build
+practice13/report.filled.html

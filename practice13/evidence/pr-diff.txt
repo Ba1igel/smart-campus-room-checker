@@ -1,0 +1,45 @@
+diff --git a/src/availability.js b/src/availability.js
+index f63cb0d..2fce82a 100644
+--- a/src/availability.js
++++ b/src/availability.js
+@@ -1,3 +1,4 @@
+ import { validateInput } from './validation.js';
++import { MAX_DURATION_MIN } from './data.js';
+ 
+ const MINUTE = 60 * 1000;
+@@ -13,5 +14,9 @@ export function overlaps(aStart, aEnd, bStart, bEnd) {
+ export function checkAvailability(input, bookings, now = new Date()) {
+   const v = validateInput(input, now);
+-  if (!v.ok) return { available: false, reason: v.reason };
++  if (!v.ok) {
++    const result = { available: false, reason: v.reason };
++    if (v.detail) Object.assign(result, { detail: v.detail, requestedMin: v.requestedMin });
++    return result;
++  }
+ 
+   if (input.blocked === true) {
+@@ -42,4 +47,9 @@ export const MESSAGES = Object.freeze({
+ 
+ export function messageFor(result) {
++  if (result.reason === 'INVALID_DURATION' && result.detail === 'TOO_LONG') {
++    return `Duration is too long: you asked for ${result.requestedMin} minutes, ` +
++      `but a booking can be at most ${MAX_DURATION_MIN} minutes (2 hours). ` +
++      `Choose ${MAX_DURATION_MIN} minutes or less.`;
++  }
+   let msg = MESSAGES[result.reason] ?? 'Unknown result.';
+   if (result.reason === 'OVERLAP' && result.conflict) {
+diff --git a/src/validation.js b/src/validation.js
+index c439228..3feee85 100644
+--- a/src/validation.js
++++ b/src/validation.js
+@@ -14,5 +14,9 @@ export function validateInput({ start, durationMin }, now = new Date()) {
+   const raw = String(durationMin ?? '').trim();
+   const duration = Number(raw);
+-  if (raw === '' || !Number.isInteger(duration) || duration <= 0 || duration > MAX_DURATION_MIN) {
++  if (Number.isInteger(duration) && duration > MAX_DURATION_MIN) {
++    // Same reason code as before; `detail` only lets the UI explain the limit (Issue #1).
++    return { ok: false, reason: 'INVALID_DURATION', detail: 'TOO_LONG', requestedMin: duration }; // AC2, AC6
++  }
++  if (raw === '' || !Number.isInteger(duration) || duration <= 0) {
+     return { ok: false, reason: 'INVALID_DURATION' }; // AC2
+   }
