@@ -1,0 +1,22 @@
+$ git checkout main (e8509f2, old message) + copy tests/duration-feedback.test.mjs ; npm test
+✔ T1 valid free interval -> Available (3.0172ms)
+✔ T2 overlap with existing booking -> Unavailable (0.254ms)
+✔ T3 blocked room -> Unavailable (0.301ms)
+✔ T4 duration = 0 -> validation error (0.2358ms)
+✔ T5 duration = 121 -> validation error (0.1662ms)
+✔ T6 past start time -> validation error (0.1192ms)
+✔ T7 adjacent non-overlapping interval -> Available (0.1818ms)
+✔ T8 booking data unchanged after checks (0.6519ms)
+✔ extra: XSS-like input is rejected as invalid, not executed (0.2053ms)
+✖ R1 121 minutes -> INVALID_DURATION with a message that names the limit (4.4661ms)
+✔ R2 120 minutes (upper boundary) is still accepted (1.1053ms)
+✔ R3 0 minutes keeps the general duration message (0.2397ms)
+✔ R4 non-integer and empty durations keep the general message (0.3016ms)
+✔ R5 validation runs before blocked/overlap checks (decision order unchanged) (0.2616ms)
+✔ R6 bookings are unchanged after invalid-duration checks (0.3445ms)
+ℹ tests 15
+ℹ pass 14
+ℹ fail 1
+✖ failing tests:
+✖ R1 121 minutes -> INVALID_DURATION with a message that names the limit (4.4661ms)
+exit code: 1

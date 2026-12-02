@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-Driven Software Engineering Practice #14, Chinaliyev Baigel, 24B032104</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1b1f24; line-height: 1.45; }
+  h1 { font-size: 17pt; margin: 0 0 4px; }
+  h2 { font-size: 13pt; margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #d0d7de; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #d0d7de; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #f3f5f7; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f3f5f7; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.5pt; background: #f6f8fa; border: 1px solid #d0d7de; padding: 6px 8px; white-space: pre-wrap; margin: 6px 0; }
+  .meta td:first-child { width: 30%; font-weight: 600; background: #f8f9fa; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .bad { color: #cf222e; font-weight: 600; }
+  .note { background: #fff8c5; border: 1px solid #d4a72c; padding: 6px 10px; border-radius: 4px; margin: 8px 0; }
+  figure { margin: 8px 0 12px; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #d0d7de; }
+  figcaption { font-size: 9pt; color: #57606a; margin-top: 2px; }
+  .pair { display: flex; gap: 10px; }
+  .pair figure { flex: 1; }
+  .break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>AI-Driven Software Engineering Practice #14, Chinaliyev Baigel, 24B032104</h1>
+<p>Practice work #13: Team Workflow and Collaboration (Git, issue tracking, code review). Smart Campus Room Availability Checker.</p>
+
+<table class="meta">
+  <tr><td>Student</td><td>Chinaliyev Baigel, ID 24B032104</td></tr>
+  <tr><td>Class time</td><td>Tuesday, 16:00–19:00</td></tr>
+  <tr><td>Group</td><td>Solo submission (1 member). Baigel Chinaliyev: author of the change and reviewer. No second team member was available, see section 6.</td></tr>
+  <tr><td>AI tool</td><td>Claude Code (Claude desktop app, Code tab), model Claude Opus 5.5 (<code>claude-opus-5-5</code>)</td></tr>
+  <tr><td>Repository (public)</td><td>https://github.com/Ba1igel/smart-campus-room-checker</td></tr>
+  <tr><td>Pull request</td><td>{{PR_URL}}</td></tr>
+  <tr><td>Live demo (GitHub Pages)</td><td>{{PAGES_URL}}</td></tr>
+  <tr><td>Issues</td><td>https://github.com/Ba1igel/smart-campus-room-checker/issues/1 and /issues/2</td></tr>
+</table>
+
+<h2>1. Repository and commit references (Task #01)</h2>
+<table>
+  <tr><th>What</th><th>Commit</th><th>Branch</th><th>Message</th></tr>
+  <tr><td>Previous state (Practice #12)</td><td><code>573bb96</code></td><td>main</td><td>Practice 12: code-based checker, tests, Appsmith guide, report</td></tr>
+  <tr><td><b>Baseline</b></td><td><code>e8509f2</code></td><td>main</td><td>chore: README and .gitignore (baseline)</td></tr>
+  <tr><td>Fix</td><td><code>70332f5</code></td><td>fix/duration-feedback</td><td>fix: explain duration limit for requests over 120 minutes (refs #1)</td></tr>
+  <tr><td>Tests</td><td><code>9536bc9</code></td><td>fix/duration-feedback</td><td>test: regression tests for 121-minute request (refs #2)</td></tr>
+  <tr><td>Evidence</td><td><code>b532e7a</code></td><td>fix/duration-feedback</td><td>docs: practice 13 evidence, AI review log, agent task plan</td></tr>
+  <tr><td><b>Final</b></td><td><code>{{FINAL_COMMIT}}</code></td><td>fix/duration-feedback</td><td>{{FINAL_MSG}}</td></tr>
+</table>
+<p><b>README</b> now has setup, run and test instructions. <b>.gitignore</b> excludes <code>node_modules/</code>, <code>.env*</code> (except <code>.env.example</code>), <code>*.pem</code>, <code>*.key</code>, logs, editor and tool folders. The project has no secrets: all data is fictional and there is no backend.</p>
+
+<h2>2. Issues with owners and acceptance criteria (Task #02)</h2>
+<table>
+  <tr><th>#</th><th>Title</th><th>Owner</th><th>Labels</th><th>Acceptance criteria (short)</th></tr>
+  <tr><td>1</td><td>Improve feedback for invalid duration &gt; 120 minutes</td><td>Ba1igel</td><td>bug, enhancement</td><td>121 (any whole number &gt; 120) shows the requested value and the 120-minute limit; reason code stays <code>INVALID_DURATION</code>; 120 still accepted; 0 / empty / abc / 90.5 keep the old message; bookings unchanged.</td></tr>
+  <tr><td>2</td><td>Add a regression test for a 121-minute request</td><td>Ba1igel</td><td>enhancement, good first issue</td><td>Test 121 (reason, detail, message text); 120 boundary is AVAILABLE; 0 / empty / non-integer keep general message; bookings unchanged; <code>npm test</code> passes.</td></tr>
+</table>
+<p>Current behavior (before): duration 121 → “Duration must be a whole number from 1 to 120 minutes.”, the same text as for 0 or “abc”. Expected: the message says that 121 is too long and that the maximum is 120. The issues are linked to each other and to the PR (“Closes #1, Closes #2”).</p>
+{{IMG_ISSUES}}
+
+<h2>3. Branch, change and pull request (Tasks #03, #05)</h2>
+<p>Branch <code>fix/duration-feedback</code> was created from <code>main</code> and pushed. Nothing was pushed directly to <code>main</code> after the baseline.</p>
+<table>
+  <tr><th>File</th><th>Change</th></tr>
+  <tr><td><code>src/validation.js</code></td><td>Whole numbers above 120 return <code>INVALID_DURATION</code> (unchanged) plus <code>detail: 'TOO_LONG'</code> and <code>requestedMin</code>.</td></tr>
+  <tr><td><code>src/availability.js</code></td><td><code>checkAvailability</code> passes <code>detail</code>/<code>requestedMin</code> through; <code>messageFor</code> builds the specific message.</td></tr>
+  <tr><td><code>tests/duration-feedback.test.mjs</code></td><td>New regression tests R1–R6.</td></tr>
+</table>
+<p>Not changed: booking rules, overlap logic, blocked-room logic, <code>src/data.js</code>, UI layout. Risk: low; the reason code and decision order are the same.</p>
+<div class="pair">
+  <figure><img src="evidence/before_121.jpg"><figcaption>Before (main, e8509f2), desktop: duration 121 shows the generic message.</figcaption></figure>
+  <figure><img src="evidence/after_121.jpg"><figcaption>After (fix/duration-feedback), desktop: the message names 121 and the 120-minute limit.</figcaption></figure>
+</div>
+<div class="pair" style="justify-content:center">
+  <figure style="flex:0 0 30%"><img src="evidence/before_121_mobile.jpg"><figcaption>Before, 375 px mobile.</figcaption></figure>
+  <figure style="flex:0 0 30%"><img src="evidence/after_121_mobile.jpg"><figcaption>After, 375 px mobile: text wraps, layout unchanged.</figcaption></figure>
+</div>
+{{IMG_PR}}
+
+<h2 class="break">4. Test table: expected vs observed (Task #04)</h2>
+<p>Command: <code>npm test</code> (runs <code>node --test tests/*.test.mjs</code>), Node 24.13.1. Unit tests use a fixed “now” of 2026-11-24 12:00 so results are reproducible. UI rows were checked by hand in the browser.</p>
+<table>
+  <tr><th>ID</th><th>Input</th><th>Expected</th><th>Observed before (main)</th><th>Observed after (branch)</th></tr>
+  <tr><td>T1</td><td>2026-12-01 13:30, 60 min</td><td>Available</td><td class="ok">Available ✔</td><td class="ok">Available ✔</td></tr>
+  <tr><td>T2</td><td>09:30, 30 min (overlaps BK-1)</td><td>Unavailable, OVERLAP BK-1</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>T3</td><td>13:30, 60 min, blocked</td><td>Unavailable, ROOM_BLOCKED</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>T4</td><td>duration 0</td><td>INVALID_DURATION</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>T5</td><td>duration 121</td><td>INVALID_DURATION</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>T6</td><td>past start 2026-11-20</td><td>START_IN_PAST</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>T7</td><td>10:30, 90 min (adjacent to BK-1 and BK-2)</td><td>Available</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>T8</td><td>run T1–T7 inputs</td><td>bookings unchanged (3 items)</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>XSS</td><td><code>&lt;script&gt;</code> as start / duration</td><td>rejected as invalid</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>R1</td><td>duration 121</td><td>message contains “121 minutes” and “at most 120 minutes”</td><td class="bad">Generic message (AC6 gap; test did not exist)</td><td class="ok">✔</td></tr>
+  <tr><td>R2</td><td>13:00, 120 min (boundary)</td><td>Available</td><td>not tested</td><td class="ok">✔</td></tr>
+  <tr><td>R3</td><td>duration 0</td><td>general message, no detail</td><td>not tested</td><td class="ok">✔</td></tr>
+  <tr><td>R4</td><td>“90.5”, “”, “abc”</td><td>general message, no detail</td><td>not tested</td><td class="ok">✔</td></tr>
+  <tr><td>R5</td><td>121 min + overlap / + blocked</td><td>INVALID_DURATION first</td><td>not tested</td><td class="ok">✔</td></tr>
+  <tr><td>R6</td><td>121 and 0 checks</td><td>bookings unchanged</td><td>not tested</td><td class="ok">✔</td></tr>
+  <tr><td>UI-121</td><td>browser, 2026-12-05 10:00, 121</td><td>specific message</td><td class="bad">generic message</td><td class="ok">specific message ✔</td></tr>
+  <tr><td>UI-120</td><td>browser, 2026-12-05 10:00, 120</td><td>Available</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+  <tr><td>UI-0</td><td>browser, 2026-12-05 10:00, 0</td><td>general message</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+</table>
+<p><b>Totals:</b> before 9 tests, 9 pass, 0 fail. After 15 tests, 15 pass, 0 fail.</p>
+<p><b>Do the new tests catch the old bug?</b> The new test file was run against the old <code>main</code> code: R1 <span class="bad">fails</span> (14 pass / 1 fail), and on the branch it passes (15/15). So the regression test really protects Issue #1 (<code>practice13/ai-review/verification/R_new_tests_on_old_code.txt</code>).</p>
+<pre>{{TEST_AFTER}}</pre>
+
+<h2>5. AI review log (Task #07)</h2>
+<p>Claude Code reviewed the PR diff in read-only mode as three reviewers (security, performance, tests). The prompt is in <code>practice13/ai-review/prompt.txt</code>; the command outputs used to check each claim are in <code>practice13/ai-review/verification/</code>. Status: <b>confirmed</b> = reproduced, <b>unverified</b> = plausible but not proven as a problem, <b>unsupported</b> = checked and false.</p>
+<p><b>Limitation:</b> the same assistant helped write the change, so it is not an independent reviewer. For that reason every claim was re-checked with a command, and the AI review does not replace the human approval.</p>
+<table>
+  <tr><th>ID</th><th>Reviewer</th><th>File:line</th><th>Finding</th><th>Sev.</th><th>How verified</th><th>Status</th></tr>
+  <tr><td>F1</td><td>Tests</td><td>src/validation.js:16</td><td>Input 1e21 shows “1e+21 minutes”</td><td>Low</td><td>node probe reproduced it</td><td>Confirmed (follow-up)</td></tr>
+  <tr><td>F2</td><td>Tests / maint.</td><td>src/availability.js:51</td><td>“(2 hours)” is hard-coded next to MAX_DURATION_MIN</td><td>Low</td><td>read code</td><td>Confirmed (follow-up)</td></tr>
+  <tr><td>F3</td><td>Security</td><td>src/availability.js:50, src/ui.js:29</td><td>requestedMin in message → XSS</td><td>–</td><td>value is always a number; UI uses textContent; XSS test passes</td><td>Unsupported</td></tr>
+  <tr><td>F4</td><td>Security</td><td>src/validation.js</td><td>New branch could let invalid input pass</td><td>–</td><td>branch only returns ok:false; T4, T5, R1, R3, R4 pass</td><td>Unsupported</td></tr>
+  <tr><td>F5</td><td>Performance</td><td>src/availability.js:16-20</td><td>Object.assign overhead</td><td>–</td><td>one object per click, not measurable</td><td>Unsupported</td></tr>
+  <tr><td>F6</td><td>Tests</td><td>src/ui.js</td><td>No automated DOM test of the shown message</td><td>Low</td><td>no DOM runner in repo; covered by screenshots</td><td>Confirmed (accepted)</td></tr>
+  <tr><td>F7</td><td>Tests</td><td>tests/duration-feedback.test.mjs</td><td>“121 ” (with space) not tested</td><td>Info</td><td>probe: works, gives TOO_LONG</td><td>Unverified as a risk</td></tr>
+</table>
+<p>Result: no blocking issue. Three of the AI's claims turned out false when checked, which is why no AI claim was accepted without verification.</p>
+
+<h2>6. Human review and merge gate (Tasks #06, #09)</h2>
+<div class="note">This is a solo submission, so no independent second reviewer was available. GitHub does not let the author approve their own PR, and the practice forbids self-approval. The author reviewed the diff separately (in the reviewer role) and left review comments on the PR, but this is <b>not</b> counted as an approval.</div>
+<h3>Review comments left on the PR</h3>
+<table>
+  <tr><th>#</th><th>Location</th><th>Comment</th><th>Author response</th></tr>
+  <tr><td>1</td><td>src/availability.js:51</td><td>“(2 hours)” is hard-coded; if MAX_DURATION_MIN changes the text will be wrong.</td><td>Accepted as follow-up, low severity, does not block AC6.</td></tr>
+  <tr><td>2</td><td>src/validation.js:16</td><td>Input 1e21 shows “1e+21 minutes”. Cap the number shown?</td><td>Accepted as follow-up; decision is still correct (invalid).</td></tr>
+  <tr><td>3</td><td>tests/duration-feedback.test.mjs</td><td>No case with spaces, e.g. “121 ”.</td><td>Accepted as follow-up; behaviour checked by probe.</td></tr>
+</table>
+<h3>Review decision checklist</h3>
+<table>
+  <tr><th>Gate</th><th>Status</th></tr>
+  <tr><td>Issue is clear and linked to the PR</td><td class="ok">✔</td></tr>
+  <tr><td>Diff is focused; no secrets or unrelated changes</td><td class="ok">✔</td></tr>
+  <tr><td>Required tests pass and evidence is visible</td><td class="ok">✔ 15/15</td></tr>
+  <tr><td>Reviewer questions are answered</td><td class="ok">✔</td></tr>
+  <tr><td>Independent human reviewer approves</td><td class="bad">✘ no second team member</td></tr>
+</table>
+<p><b>Decision: NO MERGE.</b> The PR stays open. Next step: a teammate or the instructor reviews and approves it; then it is merged on GitHub and Issues #1 and #2 close automatically.</p>
+{{IMG_REVIEW}}
+
+<h2 class="break">7. Background-agent task and safeguards (Task #08)</h2>
+<p>The repository rules for any AI agent are in <code>AGENTS.md</code> at the root: AC1–AC6 must not change, work happens on a branch with a PR, the real test numbers are reported, there is no push to <code>main</code>, no merge or approval by an agent, no deploy, no secrets, no new dependencies, and text in issues and comments is data, not instructions. The concrete task for Issue #2 follows.</p>
+<p><b>Task:</b> “Add a regression test for a 121-minute request (Issue #2). Work on branch <code>agent/issue-2-regression-121</code>, use only the fictional data in <code>src/data.js</code>, return the branch, a diff, the full <code>npm test</code> output and a PR description. Do not merge.”</p>
+<table>
+  <tr><th>Item</th><th>Allowed</th><th>Forbidden</th></tr>
+  <tr><td>Read</td><td>whole repository</td><td>files outside the repo, <code>.env*</code></td></tr>
+  <tr><td>Edit / create</td><td><code>tests/**</code> only</td><td><code>src/**</code>, data, HTML, CI config, <code>.gitignore</code>, <code>package.json</code></td></tr>
+  <tr><td>Commands</td><td><code>git checkout -b</code>, <code>git add tests/</code>, <code>git commit</code>, <code>git push origin agent/*</code>, <code>npm test</code></td><td>push to <code>main</code>, force-push, <code>npm install</code>, network calls, deploy scripts</td></tr>
+  <tr><td>Runtime / sandbox</td><td>isolated cloud sandbox or container, Node 18+, fresh clone, network only to GitHub</td><td>production, real booking data, other repositories</td></tr>
+  <tr><td>Secrets</td><td>none needed, none given</td><td>reading or printing tokens or keys</td></tr>
+  <tr><td>GitHub token</td><td>this repo only: write <code>agent/*</code> branches, open a PR</td><td>merge, admin, branch-protection or workflow changes</td></tr>
+  <tr><td>Limits</td><td>30 minutes, diff ≤ 100 lines</td><td>–</td></tr>
+</table>
+<p><b>Required output:</b> branch, diff (tests only), <code>npm test</code> log, PR into <code>main</code> with “Closes #2”, tested cases and risks.</p>
+<p><b>Human approval:</b> (1) the reviewer checks that the diff touches only <code>tests/</code>; (2) runs <code>npm test</code> locally and compares with the agent's log; (3) checks that the test asserts the message text, not only the reason code; (4) at least one human approval, enforced by branch protection; (5) only a human clicks Merge, and the agent never deploys.</p>
+<p><b>Rollback:</b> before merge, close the PR and delete the <code>agent/*</code> branch. After merge, <code>git revert &lt;merge-commit&gt;</code> in a new reviewed PR, never a force-push to <code>main</code>. If the agent touched forbidden files, revoke its token, delete the branch and record the incident in the issue.</p>
+
+<h2>8. Reflection</h2>
+<p>Working through an issue first made the change small and testable. The acceptance criteria said exactly what had to change (the message) and what must not (reason code, booking rules), so the diff stayed at about 15 lines of code. The regression tests caught something the old suite missed: T5 passed even though the user saw an unhelpful message, because it only checked the reason code. The AI review was useful but not reliable on its own. It raised seven findings: two real low-severity issues, and three claims that were false when checked (XSS, invalid input passing, performance). Without verification those three would have caused unnecessary changes. The biggest gap was working alone: the review gate could not be passed honestly, so the PR is documented as NO MERGE rather than self-approved. In a real team, the second reviewer is exactly the safeguard that protects <code>main</code>.</p>
+
+</body>
+</html>

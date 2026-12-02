@@ -40,7 +40,8 @@ This runs `node --test tests/*.test.mjs`: acceptance tests T1–T8 for AC1–AC6
 | `src/data.js` | Fictional room and bookings (read-only) |
 | `tests/` | Node test runner tests |
 | `lowcode/` | Appsmith version from Practice #12 |
-| `practice13/` | Practice #13 workflow evidence: issues, PR, reviews, agent plan, report |
+| `practice13/` | Practice #13 workflow evidence: issues, PR, reviews, AI review with verification, agent plan, report |
+| `AGENTS.md` | Rules for AI agents and maintainers working on this code |
 
 ## Workflow
 

@@ -1,0 +1,12 @@
+$ grep -n "innerHTML\|textContent" src/ui.js
+11:    // textContent (never innerHTML) — output encoding against XSS.
+12:    li.textContent = `${b.id}: ${b.start.replace('T', ' ')} – ${b.end.slice(11)} · ${b.title}`;
+27:  $('decision').textContent = result.available ? 'Available' : (out.classList.contains('error') ? 'Invalid input' : 'Unavailable');
+28:  $('reason').textContent = `Reason code: ${result.reason}`;
+29:  $('message').textContent = messageFor(result);
+32:$('room-name').textContent = ROOM.name;
+
+$ grep -n "requestedMin" src/*.js
+src/availability.js:18:    if (v.detail) Object.assign(result, { detail: v.detail, requestedMin: v.requestedMin });
+src/availability.js:50:    return `Duration is too long: you asked for ${result.requestedMin} minutes, ` +
+src/validation.js:18:    return { ok: false, reason: 'INVALID_DURATION', detail: 'TOO_LONG', requestedMin: duration }; // AC2, AC6

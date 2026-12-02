@@ -1,12 +1,12 @@
 # Practice #13: issues (paste into GitHub → Issues → New issue)
 
-Labels to create once: `bug`, `ux`, `test`, `good first issue`.
+Labels used (GitHub defaults): `bug`, `enhancement`, `good first issue`.
 
 ---
 
 ## Issue #1: Improve feedback for invalid duration > 120 minutes
 
-**Labels:** `ux`, `bug` · **Assignee:** Baigel Chinaliyev (author) · **Linked:** #2
+**Labels:** `bug`, `enhancement` · **Assignee:** Baigel Chinaliyev (author) · **Linked:** #2
 
 ### Current behavior
 Start `2026-12-05 10:00`, duration `121`, click **Check availability**. The app shows:
@@ -33,7 +33,7 @@ Changing the 120-minute limit, overlap rules, blocked-room rules or the UI layou
 
 ## Issue #2: Add a regression test for a 121-minute request
 
-**Labels:** `test` · **Assignee:** Baigel Chinaliyev (solo: author and reviewer) · **Linked:** #1
+**Labels:** `enhancement`, `good first issue` · **Assignee:** Baigel Chinaliyev (solo: author and reviewer) · **Linked:** #1
 
 ### Problem
 `T5` only checks the reason code for 121 minutes. Nothing protects the improved message from Issue #1, and the 120-minute upper boundary has no test.

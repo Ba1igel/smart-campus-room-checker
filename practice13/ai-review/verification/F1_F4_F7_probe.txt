@@ -1,0 +1,17 @@
+$ node practice13/ai-review/verification/probe.mjs   (branch fix/duration-feedback)
+"121"          -> INVALID_DURATION TOO_LONG | Duration is too long: you asked for 121 minutes, but a booking can be at most 120 minutes (2 hours). Choose 120 minutes or less.
+"120"          -> AVAILABLE        -        | Available — the room is free for this time.
+"0"            -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+"-5"           -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+"90.5"         -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+""             -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+"abc"          -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+"121.0"        -> INVALID_DURATION TOO_LONG | Duration is too long: you asked for 121 minutes, but a booking can be at most 120 minutes (2 hours). Choose 120 minutes or less.
+"121 "         -> INVALID_DURATION TOO_LONG | Duration is too long: you asked for 121 minutes, but a booking can be at most 120 minutes (2 hours). Choose 120 minutes or less.
+" 121"         -> INVALID_DURATION TOO_LONG | Duration is too long: you asked for 121 minutes, but a booking can be at most 120 minutes (2 hours). Choose 120 minutes or less.
+"999999"       -> INVALID_DURATION TOO_LONG | Duration is too long: you asked for 999999 minutes, but a booking can be at most 120 minutes (2 hours). Choose 120 minutes or less.
+"1e21"         -> INVALID_DURATION TOO_LONG | Duration is too long: you asked for 1e+21 minutes, but a booking can be at most 120 minutes (2 hours). Choose 120 minutes or less.
+"1e999"        -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+"Infinity"     -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+"<b>121</b>"   -> INVALID_DURATION -        | Duration must be a whole number from 1 to 120 minutes.
+exit code: 0

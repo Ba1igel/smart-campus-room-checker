@@ -1,27 +1,31 @@
-# Task #07: Simulated AI-agent review log
+# Task #07: AI review log for PR #3
 
-**Tool:** Claude Code (desktop app), model Claude Opus 5.5 (`claude-opus-5-5`)
-**Mode:** read-only. The assistant read the PR diff (`practice13/evidence/pr-diff.txt`) and ran tests and probes; it did not merge, push or deploy.
-**Input:** diff of `src/validation.js` and `src/availability.js` + `tests/duration-feedback.test.mjs`.
+| Item | Value |
+|---|---|
+| Reviewed change | [PR #3](https://github.com/Ba1igel/smart-campus-room-checker/pull/3), branch `fix/duration-feedback`, base `main` @ `e8509f2` |
+| Linked issues | [#1](https://github.com/Ba1igel/smart-campus-room-checker/issues/1) message for duration > 120 · [#2](https://github.com/Ba1igel/smart-campus-room-checker/issues/2) regression test for 121 |
+| AI assistant | Claude Code (Claude desktop app), model Claude Opus 5.5 (`claude-opus-5-5`) |
+| Mode | Read-only: read the diff, ran `npm test` and a node probe. No edits, commits or pushes during the review. |
+| Prompt | [`ai-review/prompt.txt`](ai-review/prompt.txt) |
+| Verification outputs | [`ai-review/verification/`](ai-review/verification/) |
+| Limitation | The same assistant helped write the change, so it is not an independent reviewer. That is why every claim was re-checked with a command, and why the AI review does not replace the human approval. |
 
-Prompt used:
-> Review this diff in read-only mode as three reviewers: (1) security: permissions, secrets, input handling;
-> (2) performance: unnecessary work, regressions; (3) tests: missing cases, weak assertions.
-> For each finding give file:line, severity and evidence. Do not edit files.
+Status: **confirmed** = reproduced, **unverified** = plausible but not shown to be a problem, **unsupported** = checked and false.
 
-Every finding was then checked by hand against the code or a reproducible command.
-Status: **confirmed** (reproduced), **unverified** (plausible, not reproduced), **unsupported** (checked and false).
+## Findings
 
-| ID | Reviewer | File:line | Finding | Severity | Evidence / how verified | Status | Decision |
+| ID | Role | File:line | Claim (short) | AI severity | Status | Final severity | Evidence |
 |---|---|---|---|---|---|---|---|
-| F1 | Tests | `src/validation.js:16` | Very large integers (`1e21`) pass `Number.isInteger` and appear as `1e+21 minutes` in the message. | Low | `node -e` probe: `"1e21" -> ... you asked for 1e+21 minutes` | Confirmed | Accept for now; cosmetic, decision is still correct (invalid). Follow-up possible. |
-| F2 | Tests / maintainability | `src/availability.js:51` | "(2 hours)" is hard-coded; if `MAX_DURATION_MIN` changes, the text will be wrong. | Low | Read code: the constant is interpolated but "2 hours" is literal. | Confirmed | Follow-up: derive hours from the constant or drop the brackets. |
-| F3 | Security | `src/availability.js:50`, `src/ui.js:29` | `requestedMin` is user-controlled and inserted into a message → possible XSS. | — | `requestedMin` is always a JS number (only `Number.isInteger` values reach it), and `ui.js` renders with `textContent`, never `innerHTML`. Existing XSS test passes. | Unsupported | No change needed. |
-| F4 | Security | `src/validation.js` | Could the new branch let an invalid duration through as valid? | — | New branch only returns `ok:false`; the old checks still follow. Tests T4, T5, R1, R3, R4 pass. | Unsupported | No change. |
-| F5 | Performance | `src/availability.js:16-20` | `Object.assign` on every validation error adds overhead. | — | One small object per click; no loops. Not measurable. | Unsupported | No change. |
-| F6 | Tests | `src/ui.js` | No automated test checks the message actually shown in the browser. | Low | Repo has no DOM test runner; UI was checked manually (screenshots before/after). | Confirmed | Accept; covered by manual screenshots for this PR. |
-| F7 | Tests | `tests/duration-feedback.test.mjs` | Inputs with whitespace like `"121 "` are not covered. | Info | Probe: `"121 " -> TOO_LONG`, same message. Works but untested. | Unverified (as a risk) | Optional extra test. |
+| F1 | Tests | `src/validation.js:16` | `1e21` passes `Number.isInteger` and is shown as "1e+21 minutes" | Low | **confirmed** | Low | `verification/F1_F4_F7_probe.txt` |
+| F2 | Tests / maintainability | `src/availability.js:51` | "(2 hours)" is hard-coded next to `MAX_DURATION_MIN` | Low | **confirmed** | Low | code reading, line 51 |
+| F3 | Security | `src/availability.js:50`, `src/ui.js:29` | `requestedMin` in the message → XSS | Medium | **unsupported** | none | `verification/F3_output_encoding.txt`: UI writes only via `textContent`; `requestedMin` is always a number. `"<b>121</b>"` gives the general message (probe) |
+| F4 | Security | `src/validation.js:16-22` | the new branch could let an invalid duration through | Medium | **unsupported** | none | probe: every bad input returns `INVALID_DURATION`; `verification/T_all_tests_branch.txt` 15/15 |
+| F5 | Performance | `src/availability.js:16-20` | `Object.assign` on each validation error adds overhead | Low | **unsupported** | none | one small object per click, no loop; not measurable |
+| F6 | Tests | `src/ui.js` | no automated test of the message shown in the browser | Low | **confirmed** | Low | repo has no DOM test runner; covered by before/after screenshots (desktop + mobile) |
+| F7 | Tests | `tests/duration-feedback.test.mjs` | inputs with spaces (`"121 "`) are not tested | Info | **unverified** as a risk | Info | probe: `"121 "` and `" 121"` give the correct TOO_LONG message; works but untested |
+| R | Tests | `tests/duration-feedback.test.mjs` | do the new tests actually catch the old bug? | — | **confirmed** | — | `verification/R_new_tests_on_old_code.txt`: on old `main` R1 **fails** (14/15), on the branch 15/15 |
 
 ## Summary
-No blocking issues. Two confirmed low-severity findings (F1, F2) recorded as follow-ups.
-The two AI security claims were checked and found unsupported, which is why no AI claim was accepted without verification.
+- No blocking issue. Confirmed low findings F1, F2 and F6 are accepted as follow-ups; they do not affect AC1–AC6.
+- Three AI claims (F3, F4, F5) were false when checked. Taken on trust, they would have caused needless changes.
+- The regression test R1 fails on the old code and passes on the new code, so it really protects Issue #1.
